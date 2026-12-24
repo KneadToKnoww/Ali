@@ -1,384 +1,372 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Merry Christmas, Ali</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --night-top: #060a24;
-    --night-mid: #12163f;
-    --night-low: #2a1b57;
-    --aurora-green: #3df2b0;
-    --aurora-teal: #36c9ff;
-    --aurora-pink: #ff6fd8;
-    --gold: #ffd76a;
-    --snow: #f6f9ff;
-    --script: "Great Vibes", "Snell Roundhand", "Brush Script MT", cursive;
-    --body: "Quicksand", "Trebuchet MS", system-ui, sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
-  body {
-    font-family: var(--body);
-    color: var(--snow);
-    background: linear-gradient(180deg, var(--night-top) 0%, var(--night-mid) 55%, var(--night-low) 100%);
-    overflow: hidden;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas, Ali ❤️</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
 
-  /* ---------- sky ---------- */
-  .sky { position: fixed; inset: 0; pointer-events: none; }
-  #stars, #snow { position: absolute; inset: 0; width: 100%; height: 100%; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-  .aurora { position: absolute; left: -20%; right: -20%; top: -10%; height: 70%; filter: blur(46px); opacity: .75; mix-blend-mode: screen; }
-  .aurora i {
-    position: absolute; top: 0; height: 100%; width: 45%;
-    border-radius: 50%;
-    transform-origin: 50% 0;
-  }
-  .aurora i:nth-child(1) { left: 0;   background: radial-gradient(ellipse at 50% 0, var(--aurora-green), transparent 68%); animation: sway1 14s ease-in-out infinite alternate; }
-  .aurora i:nth-child(2) { left: 28%; background: radial-gradient(ellipse at 50% 0, var(--aurora-teal), transparent 68%);  animation: sway2 18s ease-in-out infinite alternate; }
-  .aurora i:nth-child(3) { left: 55%; background: radial-gradient(ellipse at 50% 0, var(--aurora-pink), transparent 68%);  animation: sway1 22s ease-in-out infinite alternate-reverse; opacity: .7; }
-  @keyframes sway1 { from { transform: translateX(-8%) skewX(-10deg) scaleY(.85); } to { transform: translateX(10%) skewX(12deg) scaleY(1.1); } }
-  @keyframes sway2 { from { transform: translateX(6%) skewX(8deg) scaleY(1.05); } to { transform: translateX(-12%) skewX(-8deg) scaleY(.8); } }
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #390d19;
+    color: #fff5e9;
+    overflow-x: hidden;
+}
 
-  .hills { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; }
-  .hills svg { width: 100%; height: 100%; display: block; }
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at top, #8d263a, transparent 55%),
+        linear-gradient(145deg, #260912, #591627, #280b14);
+    z-index: -2;
+}
 
-  /* ---------- tree ---------- */
-  .tree-wrap {
-    position: fixed; left: 50%; bottom: 3%;
-    width: min(46vw, 300px); transform: translateX(-50%);
-    transition: transform 1.6s ease, opacity 1.6s ease;
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    animation: snowfall linear infinite;
+    opacity: 0.7;
+    z-index: 5;
     pointer-events: none;
-  }
-  .tree-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .bulb { animation: twinkle 2.4s ease-in-out infinite; }
-  @keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
-  .star-top { animation: pulse 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-  @keyframes pulse { 0%, 100% { transform: scale(.92); } 50% { transform: scale(1.12); } }
-  body.playing .tree-wrap { transform: translateX(-50%) scale(.72) translateY(6%); opacity: .55; }
+}
 
-  /* ---------- screens ---------- */
-  .screen {
-    position: fixed; inset: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; text-align: center;
-    padding: 24px 24px calc(24px + env(safe-area-inset-bottom, 0px));
-    transition: opacity 1.2s ease, visibility 1.2s ease;
-  }
-  .screen.hidden { opacity: 0; visibility: hidden; }
-
-  #intro { justify-content: flex-start; padding-top: 14vh; }
-  .title {
-    font-family: var(--script);
-    font-weight: 400;
-    font-size: clamp(3.4rem, 15vw, 7rem);
-    line-height: 1.05;
-    color: #fff;
-    text-shadow: 0 0 18px rgba(255, 215, 106, .55), 0 0 42px rgba(255, 111, 216, .35);
-  }
-  .subtitle { margin-top: 10px; font-size: 1.05rem; font-weight: 500; color: rgba(246, 249, 255, .8); }
-
-  .open-btn {
-    margin-top: 28px;
-    font-family: var(--body); font-weight: 600; font-size: 1.05rem;
-    color: #2a1b57;
-    background: linear-gradient(135deg, var(--gold), #ffb3e8);
-    border: 0; border-radius: 999px;
-    padding: 14px 34px; cursor: pointer;
-    box-shadow: 0 0 0 0 rgba(255, 215, 106, .6), 0 8px 24px rgba(0, 0, 0, .35);
-    animation: ring 2.6s ease-out infinite;
-    transition: transform .2s ease;
-  }
-  .open-btn:hover { transform: scale(1.05); }
-  .open-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(255, 215, 106, .55), 0 8px 24px rgba(0,0,0,.35); } 70%, 100% { box-shadow: 0 0 0 22px rgba(255, 215, 106, 0), 0 8px 24px rgba(0,0,0,.35); } }
-
-  /* ---------- letter ---------- */
-  #letter { padding-bottom: 28vh; }
-  .msg {
-    max-width: 34rem;
-    font-size: clamp(1.15rem, 4.6vw, 1.6rem);
-    line-height: 1.6;
-    font-weight: 500;
-    text-shadow: 0 2px 14px rgba(6, 10, 36, .9);
-    opacity: 0; transform: translateY(10px);
-    transition: opacity 1.3s ease, transform 1.3s ease;
-  }
-  .msg.show { opacity: 1; transform: none; }
-  .msg.script {
-    font-family: var(--script); font-weight: 400;
-    font-size: clamp(2.6rem, 11vw, 4.6rem); line-height: 1.15;
-    text-shadow: 0 0 18px rgba(255, 215, 106, .5), 0 0 40px rgba(255, 111, 216, .3);
-  }
-
-  .controls {
-    position: fixed; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    display: flex; justify-content: center; gap: 10px; z-index: 5;
-    transition: opacity .8s ease;
-  }
-  .controls.hidden { opacity: 0; pointer-events: none; }
-  .ctl {
-    font-family: var(--body); font-weight: 600; font-size: .9rem;
-    color: var(--snow); background: rgba(246, 249, 255, .12);
-    border: 1px solid rgba(246, 249, 255, .28); border-radius: 999px;
-    padding: 9px 18px; cursor: pointer; backdrop-filter: blur(6px);
-  }
-  .ctl:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-
-  .progress { position: fixed; left: 0; top: env(safe-area-inset-top, 0px); height: 3px; width: 0; background: linear-gradient(90deg, var(--aurora-green), var(--gold), var(--aurora-pink)); transition: width 1s ease; z-index: 6; }
-
-  #replay-wrap { position: fixed; left: 0; right: 0; bottom: 7%; display: flex; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 1.4s ease; z-index: 6; }
-  #replay-wrap.show { opacity: 1; visibility: visible; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .aurora i, .bulb, .star-top, .open-btn { animation: none; }
-    .msg, .screen, .tree-wrap { transition-duration: .01s; }
-  }
-</style>
-</head>
-<body>
-
-<div class="sky" aria-hidden="true">
-  <canvas id="stars"></canvas>
-  <div class="aurora"><i></i><i></i><i></i></div>
-  <canvas id="snow"></canvas>
-  <div class="hills">
-    <svg viewBox="0 0 800 160" preserveAspectRatio="none">
-      <path d="M0 70 Q140 10 300 60 T600 50 T800 40 V160 H0Z" fill="#1c1a4a"/>
-      <path d="M0 110 Q180 60 380 105 T800 90 V160 H0Z" fill="#e9f0ff"/>
-      <path d="M0 135 Q220 105 460 132 T800 122 V160 H0Z" fill="#ffffff"/>
-    </svg>
-  </div>
-</div>
-
-<div class="tree-wrap" aria-hidden="true">
-  <svg viewBox="0 0 200 250" id="tree">
-    <defs>
-      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fb97a"/><stop offset="1" stop-color="#0c6b52"/></linearGradient>
-      <radialGradient id="halo"><stop offset="0" stop-color="#ffe9a6" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a6" stop-opacity="0"/></radialGradient>
-    </defs>
-    <rect x="92" y="212" width="16" height="26" rx="3" fill="#6b3f2a"/>
-    <path d="M100 98 L36 182 H164Z" fill="url(#g1)" opacity=".0"/>
-    <path d="M100 118 L24 214 H176Z" fill="url(#g1)"/>
-    <path d="M100 70 L40 160 H160Z" fill="url(#g1)"/>
-    <path d="M100 28 L56 108 H144Z" fill="url(#g1)"/>
-    <circle cx="100" cy="24" r="26" fill="url(#halo)" class="star-top"/>
-    <path class="star-top" d="M100 8 L105 20 L118 21 L108 29 L112 42 L100 34 L88 42 L92 29 L82 21 L95 20Z" fill="#ffd76a"/>
-    <g id="bulbs"></g>
-  </svg>
-</div>
-
-<div class="progress" id="progress"></div>
-
-<main>
-  <section class="screen" id="intro">
-    <h1 class="title">Merry Christmas, Ali</h1>
-    <p class="subtitle">I made something for you.</p>
-    <button class="open-btn" id="openBtn" type="button">Open</button>
-  </section>
-
-  <section class="screen hidden" id="letter" aria-live="polite">
-    <p class="msg" id="msg"></p>
-  </section>
-</main>
-
-<div class="controls hidden" id="controls">
-  <button class="ctl" id="pauseBtn" type="button">Pause</button>
-  <button class="ctl" id="skipBtn" type="button">Next</button>
-</div>
-
-<div id="replay-wrap"><button class="ctl" id="replayBtn" type="button">Read it again</button></div>
-
-<script>
-(function () {
-  "use strict";
-
-  /* ---------- the letter ---------- */
-  var messages = [
-    { t: "Merry Christmas, Ali", script: true },
-    "First of all, I hope you’re having a wonderful Christmas. I hope you’re happy, healthy, and surrounded by people who make you feel loved. You deserve all the good things in life, and I genuinely wish that this season brings you so much happiness.",
-    "I actually made this little website for you. I wanted to do something different this Christmas, something personal that I could say is made especially for you. I might not be the best at expressing my feelings, but I hope this somehow helps me tell you what I couldn’t always say.",
-    "You know, you were the first girl who made me genuinely happy and comfortable in person. You were the first girl I actually got to hang out with, and those moments will always have a special place in my heart.",
-    "I still miss those times when we’d walk together after class. I miss the random conversations, the little moments, and just having you around. I don’t know if you remember those days as much as I do, but I really wish I could experience them again.",
-    "You were also someone who helped me get through days when I didn’t even know what to do anymore. You probably didn’t realize it, but your presence made things feel lighter. You made me happy even without doing anything special, and I’ll always be thankful for that.",
-    "I know u made me stop from courting you, and things didn’t exactly go the way I once hoped they would. But honestly, I still miss you. I still wonder how you’ve been, what’s happening in your life, and how things are going for you.",
-    "I hope we can catch up sometime. I want to talk to you again, hear your stories, laugh with you, and maybe make new memories together.",
-    "And if I’m being honest, a part of me still wants to try again. I know we can’t bring back exactly what we had before, but maybe we could start somewhere new. I’d love to get to know you all over again and see where things might lead us.",
-    "I’m not expecting anything from you. I just wanted this Christmas to be an opportunity to tell you something I’ve been keeping to myself.",
-    "Thank you for being one of the people who made my year a little more special. I’m really glad I got to meet you, Ali.",
-    "I hope life continues to be kind to you. And who knows? Maybe one day, we’ll find ourselves walking together after class again.",
-    "I hope we get to make more memories together :(",
-    { t: "Merry Christmas again, Ali!", script: true }
-  ];
-
-  /* ---------- tree lights ---------- */
-  var bulbsG = document.getElementById("bulbs");
-  var colors = ["#ff5c7a", "#ffd76a", "#5ce1ff", "#ff9bf0", "#8bff9c", "#ffffff"];
-  var ns = "http://www.w3.org/2000/svg";
-  function inTree(x, y) {
-    // rough union of the three triangles
-    function tri(apexY, baseY, half) {
-      if (y < apexY || y > baseY) return false;
-      var w = half * (y - apexY) / (baseY - apexY);
-      return Math.abs(x - 100) <= w - 4;
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
     }
-    return tri(28, 108, 44) || tri(70, 160, 60) || tri(118, 214, 76);
-  }
-  var placed = 0, guard = 0;
-  while (placed < 46 && guard++ < 4000) {
-    var x = 24 + Math.random() * 152, y = 34 + Math.random() * 176;
-    if (!inTree(x, y)) continue;
-    var c = document.createElementNS(ns, "circle");
-    c.setAttribute("cx", x.toFixed(1));
-    c.setAttribute("cy", y.toFixed(1));
-    c.setAttribute("r", (1.6 + Math.random() * 1.6).toFixed(1));
-    var col = colors[placed % colors.length];
-    c.setAttribute("fill", col);
-    c.setAttribute("class", "bulb");
-    c.style.animationDelay = (Math.random() * 2.4).toFixed(2) + "s";
-    c.style.animationDuration = (1.6 + Math.random() * 1.8).toFixed(2) + "s";
-    c.style.filter = "drop-shadow(0 0 3px " + col + ")";
-    bulbsG.appendChild(c);
-    placed++;
-  }
+}
 
-  /* ---------- stars + snow ---------- */
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var starCv = document.getElementById("stars"), snowCv = document.getElementById("snow");
-  var sctx = starCv.getContext("2d"), wctx = snowCv.getContext("2d");
-  var W = 0, H = 0, dpr = 1, stars = [], flakes = [];
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    text-align: center;
+}
 
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    [starCv, snowCv].forEach(function (cv) {
-      cv.width = W * dpr; cv.height = H * dpr;
+.subtitle {
+    color: #f5dca5;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px, 10vw, 85px);
+    color: #ffe4b5;
+    font-weight: normal;
+    text-shadow: 0 0 25px #ffb86c66;
+}
+
+.intro {
+    font-size: 13px;
+    color: #f4d5d5;
+    margin-top: 10px;
+    line-height: 1.8;
+}
+
+.gift-area {
+    margin: 55px 0 30px;
+    cursor: pointer;
+}
+
+.gift {
+    font-size: 115px;
+    display: inline-block;
+    animation: floating 2s ease-in-out infinite;
+    filter: drop-shadow(0 15px 20px #0005);
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.gift:hover {
+    transform: scale(1.1);
+}
+
+.click-text {
+    font-size: 12px;
+    color: #f5dca5;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+button {
+    background: linear-gradient(135deg, #f5dca5, #d9a85c);
+    border: none;
+    color: #4b1421;
+    padding: 13px 30px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #e5b76b55;
+}
+
+.letter {
+    display: none;
+    width: 100%;
+    max-width: 650px;
+    background: #fff7eb;
+    color: #49202b;
+    border-radius: 18px;
+    padding: 35px 28px;
+    margin-top: 35px;
+    text-align: left;
+    box-shadow: 0 15px 60px #0005;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 43px;
+    color: #9b3047;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.letter p {
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 17px;
+    color: #583943;
+}
+
+.heart {
+    text-align: center;
+    color: #b83b53;
+    font-size: 22px;
+    margin: 20px 0;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    color: #a52f4b;
+    text-align: right;
+    margin-top: 25px;
+}
+
+footer {
+    margin-top: 40px;
+    font-size: 11px;
+    color: #e8c3c3;
+    letter-spacing: 2px;
+}
+
+.decoration {
+    position: fixed;
+    font-size: 25px;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.top-left { top: 20px; left: 20px; }
+.top-right { top: 20px; right: 20px; }
+.bottom-left { bottom: 20px; left: 20px; }
+.bottom-right { bottom: 20px; right: 20px; }
+
+@media(max-width: 480px) {
+    .letter {
+        padding: 25px 20px;
+    }
+
+    .letter p {
+        font-size: 12px;
+    }
+
+    .gift {
+        font-size: 95px;
+    }
+}
+</style></head><body><div class="background"></div><div class="decoration top-left">🎄</div>
+<div class="decoration top-right">⭐</div>
+<div class="decoration bottom-left">❄️</div>
+<div class="decoration bottom-right">🎁</div><div class="container"><div class="subtitle">A LITTLE CHRISTMAS SURPRISE FOR YOU</div>
+
+<h1>Merry Christmas!</h1>
+
+<p class="intro">
+    To someone special, Ali...<br>
+    This little gift is made especially for you. ❤️
+</p>
+
+<div class="gift-area" onclick="openGift()">
+    <div class="gift" id="gift">🎁</div>
+    <div class="click-text">TAP YOUR GIFT TO OPEN ♡</div>
+</div>
+
+<button onclick="openGift()">Open Your Christmas Gift</button>
+
+<div class="letter" id="letter">
+
+    <h2>Merry Christmas, Ali ❤️</h2>
+
+    <p>
+        First of all, I hope you're having a wonderful Christmas.
+        I hope you're happy, healthy, and surrounded by people
+        who make you feel loved. You deserve all the good things
+        in life, and I genuinely wish that this season brings
+        you so much happiness.
+    </p>
+
+    <p>
+        I actually made this little website for you. I wanted
+        to do something different this Christmas, something
+        personal that I could say is made especially for you.
+        I might not be the best at expressing my feelings,
+        but I hope this somehow helps me tell you what I
+        couldn't always say.
+    </p>
+
+    <p>
+        You know, you were the first girl who made me genuinely
+        happy and comfortable in person. You were the first
+        girl I actually got to hang out with, and those moments
+        will always have a special place in my heart.
+    </p>
+
+    <p>
+        I still miss those times when we'd walk together after
+        class. I miss the random conversations, the little
+        moments, and just having you around. I don't know if
+        you remember those days as much as I do, but I really
+        wish I could experience them again.
+    </p>
+
+    <p>
+        You were also someone who helped me get through days
+        when I didn't even know what to do anymore. You probably
+        didn't realize it, but your presence made things feel
+        lighter. You made me happy even without doing anything
+        special, and I'll always be thankful for that.
+    </p>
+
+    <p>
+        I know u made me stopped courting you, and things
+        didn't exactly go the way I once hoped they would.
+        But honestly, I still miss you. I still wonder how
+        you've been, what's happening in your life, and how
+        things are going for you.
+    </p>
+
+    <p>
+        I hope we can catch up sometime. I want to talk to
+        you again, hear your stories, laugh with you, and
+        maybe make new memories together.
+    </p>
+
+    <p>
+        And if I'm being honest, a part of me still wants
+        to try again. I know we can't bring back exactly
+        what we had before, but maybe we could start somewhere
+        new. I'd love to get to know you all over again and
+        see where things might lead us.
+    </p>
+
+    <p>
+        I'm not expecting anything from you. I just wanted
+        this Christmas to be an opportunity to tell you
+        something I've been keeping to myself.
+    </p>
+
+    <p>
+        Thank you for being one of the people who made my
+        year a little more special. I'm really glad I got
+        to meet you, Ali.
+    </p>
+
+    <div class="heart">♡ ♡ ♡</div>
+
+    <p style="text-align:center; font-weight:600;">
+        Merry Christmas again, Ali!
+    </p>
+
+    <p>
+        I hope life continues to be kind to you. And who knows?
+        Maybe one day, we'll find ourselves walking together
+        after class again.
+    </p>
+
+    <p style="text-align:center; font-weight:600;">
+        I hope we get to make more memories together :(
+    </p>
+
+    <div class="signature">
+        With love, ❤️
+    </div>
+
+</div>
+
+<footer>
+    MADE WITH LOVE, JUST FOR YOU, ALI ♡
+    <br><br>
+    CHRISTMAS 2026
+</footer>
+
+</div><script>
+
+function createSnow() {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 12 + 8) + "px";
+    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 10000);
+}
+
+setInterval(createSnow, 250);
+
+function openGift() {
+    const letter = document.getElementById("letter");
+    const gift = document.getElementById("gift");
+
+    letter.style.display = "block";
+    gift.innerHTML = "💝";
+
+    document.querySelector(".click-text").innerHTML =
+        "A LITTLE SOMETHING FROM MY HEART ❤️";
+
+    letter.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
     });
-    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.round(W * H / 5500);
-    stars = [];
-    for (var i = 0; i < n; i++) stars.push({ x: Math.random() * W, y: Math.random() * H * .8, r: Math.random() * 1.3 + .2, p: Math.random() * 6.28, s: Math.random() * 1.5 + .5 });
-    var f = Math.round(W / 9);
-    flakes = [];
-    for (var j = 0; j < f; j++) flakes.push(newFlake(true));
-  }
-  function newFlake(anywhere) {
-    return { x: Math.random() * W, y: anywhere ? Math.random() * H : -10, r: Math.random() * 2.4 + .8, v: Math.random() * .8 + .4, d: Math.random() * 6.28 };
-  }
-  function frame(t) {
-    sctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < stars.length; i++) {
-      var s = stars[i];
-      var a = .35 + .65 * (.5 + .5 * Math.sin(t / 1000 * s.s + s.p));
-      sctx.globalAlpha = reduce ? .7 : a;
-      sctx.fillStyle = "#fff";
-      sctx.beginPath(); sctx.arc(s.x, s.y, s.r, 0, 6.283); sctx.fill();
-    }
-    wctx.clearRect(0, 0, W, H);
-    wctx.fillStyle = "rgba(255,255,255,.9)";
-    for (var k = 0; k < flakes.length; k++) {
-      var fl = flakes[k];
-      if (!reduce) {
-        fl.y += fl.v; fl.d += .01; fl.x += Math.sin(fl.d) * .35;
-        if (fl.y > H + 10) flakes[k] = newFlake(false);
-      }
-      wctx.globalAlpha = .45 + fl.r / 5;
-      wctx.beginPath(); wctx.arc(fl.x, fl.y, fl.r, 0, 6.283); wctx.fill();
-    }
-    requestAnimationFrame(frame);
-  }
-  window.addEventListener("resize", resize);
-  resize();
-  requestAnimationFrame(frame);
+}
 
-  /* ---------- auto-playing letter ---------- */
-  var intro = document.getElementById("intro");
-  var letter = document.getElementById("letter");
-  var msgEl = document.getElementById("msg");
-  var controls = document.getElementById("controls");
-  var pauseBtn = document.getElementById("pauseBtn");
-  var skipBtn = document.getElementById("skipBtn");
-  var replayWrap = document.getElementById("replay-wrap");
-  var progress = document.getElementById("progress");
-
-  var index = 0, paused = false, timer = null, remaining = 0, startedAt = 0;
-
-  function textOf(m) { return typeof m === "string" ? m : m.t; }
-  function holdFor(m) {
-    var words = textOf(m).split(/\s+/).length;
-    return (typeof m === "string" ? 2600 : 3200) + words * 330;
-  }
-  function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
-  function schedule(ms) {
-    clearTimer();
-    remaining = ms; startedAt = Date.now();
-    timer = setTimeout(advance, ms);
-  }
-
-  function show(i) {
-    var m = messages[i];
-    msgEl.classList.remove("show");
-    setTimeout(function () {
-      msgEl.textContent = textOf(m);
-      msgEl.classList.toggle("script", typeof m !== "string");
-      void msgEl.offsetWidth;
-      msgEl.classList.add("show");
-    }, reduce ? 0 : 1300);
-    progress.style.width = ((i + 1) / messages.length * 100) + "%";
-    if (i === messages.length - 1) {
-      controls.classList.add("hidden");
-      setTimeout(function () { replayWrap.classList.add("show"); }, 3500);
-      return;
-    }
-    schedule(holdFor(m) + (reduce ? 0 : 1300));
-  }
-
-  function advance() {
-    if (index < messages.length - 1) { index++; show(index); }
-  }
-
-  function start() {
-    intro.classList.add("hidden");
-    letter.classList.remove("hidden");
-    controls.classList.remove("hidden");
-    replayWrap.classList.remove("show");
-    document.body.classList.add("playing");
-    index = 0; paused = false; pauseBtn.textContent = "Pause";
-    setTimeout(function () { show(0); }, 900);
-  }
-
-  document.getElementById("openBtn").addEventListener("click", start);
-  document.getElementById("replayBtn").addEventListener("click", function () {
-    controls.classList.remove("hidden");
-    msgEl.classList.remove("show");
-    replayWrap.classList.remove("show");
-    index = 0; paused = false; pauseBtn.textContent = "Pause";
-    setTimeout(function () { show(0); }, 900);
-  });
-
-  pauseBtn.addEventListener("click", function () {
-    if (!paused) {
-      paused = true; pauseBtn.textContent = "Play";
-      remaining = Math.max(500, remaining - (Date.now() - startedAt));
-      clearTimer();
-    } else {
-      paused = false; pauseBtn.textContent = "Pause";
-      schedule(remaining);
-    }
-  });
-  skipBtn.addEventListener("click", function () {
-    if (index >= messages.length - 1) return;
-    clearTimer(); paused = false; pauseBtn.textContent = "Pause";
-    advance();
-  });
-})();
-</script>
-</body>
+</script></body>
 </html>
